@@ -37,7 +37,7 @@ export const bySeverity = (a: any, b: any): number =>
 
 /** Counts for the scoreboard, derived from the content so they never go stale. */
 export const tally = (entries: any[]) => ({
-  cves: entries.filter((e) => e.data.cve).length,
+  cves: entries.reduce((n, e) => n + (e.data.cve ? 1 + (e.data.more_cves?.length ?? 0) : 0), 0),
   advisories: entries.filter((e) => e.data.ghsa).length,
   credited: entries.filter(isCredited).length,
   total: entries.length,

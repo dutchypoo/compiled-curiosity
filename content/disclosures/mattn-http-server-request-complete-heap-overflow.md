@@ -14,7 +14,9 @@ status: "published"
 advisory_url: "https://github.com/mattn/http-server/security/advisories/GHSA-6jm3-wmrf-frmh"
 ghsa: "GHSA-6jm3-wmrf-frmh"
 ghsa_url: "https://github.com/mattn/http-server/security/advisories/GHSA-6jm3-wmrf-frmh"
-cve_status: "submitted to VulDB, 2026-11-19"
+cve: "CVE-2026-150620"
+cve_url: "https://www.cve.org/CVERecord?id=CVE-2026-150620"
+cna: "VulDB"
 credit: "Credited as reporter (accepted) on GHSA-6jm3-wmrf-frmh"
 summary: "An unauthenticated remote client can crash the server with a single over-long request URI: request_complete() copies the raw path into a fixed PATH_MAX heap buffer with no length check."
 tags: ["C", "web-server", "buffer-overflow", "DoS"]
@@ -115,4 +117,5 @@ if (static_dir_len + request->path_len + sizeof("index.html") >= sizeof(request-
 - **2026-07-28** reported privately to the maintainer via GitHub Security Advisories.
 - **2026-07-29** maintainer accepted the report; advisory **GHSA-6jm3-wmrf-frmh**
   published. Credited as reporter.
-- No CVE requested at time of writing (the advisory is CVE-eligible on request).
+- **2026-11-19** CVE requested through VulDB, since none had been requested on GitHub.
+- **2026-12-12** CVE-2026-150620 assigned by VulDB.

@@ -10,7 +10,12 @@ status: "published"
 advisory_url: "https://github.com/kaybi-gh/K7/security/advisories/GHSA-p4fh-487r-9cjc"
 ghsa: "GHSA-p4fh-487r-9cjc"
 ghsa_url: "https://github.com/kaybi-gh/K7/security/advisories/GHSA-p4fh-487r-9cjc"
-cve_status: "submitted to VulDB, 2026-11-19"
+cve: "CVE-2026-150621"
+cve_url: "https://www.cve.org/CVERecord?id=CVE-2026-150621"
+cna: "VulDB"
+cvss: "5.3"
+cvss_version: "4.0"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N"
 cwe: ["CWE-770", "CWE-209"]
 patched_in: "1.9.1"
 affected: "ghcr.io/kaybi-gh/k7 <= 1.9.0"
@@ -87,3 +92,6 @@ into the pending list.
 Rate limit of 10 requests per 10 minutes per IP, a cap of 25 pending requests, generic
 outbound handshake errors so the four states collapse into one, and the accept dialog
 now redisplays the requester URL before credentials go out.
+
+A CVE was requested through VulDB on 2026-11-19, and CVE-2026-150621 was assigned on
+2026-12-12.

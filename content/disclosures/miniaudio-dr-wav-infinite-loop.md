@@ -8,7 +8,14 @@ discovery_method: "libFuzzer + ASan against ma_decode_memory(), triaged with gdb
 disclosed: 2026-08-22
 status: "fixed"
 advisory_url: "https://github.com/mackron/miniaudio/issues/1151"
-cve_status: "submitted to VulDB, 2026-11-19"
+cve: "CVE-2026-150624"
+cve_url: "https://www.cve.org/CVERecord?id=CVE-2026-150624"
+cna: "VulDB"
+cvss: "5.3"
+cvss_version: "4.0"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+affected: "miniaudio <= 0.11.25"
+patched_in: "0.11.26"
 cwe: ["CWE-835"]
 credit: "Reported publicly at the maintainer's request"
 summary: "A 69-byte WAV file with a forged chunk size locks miniaudio's decoder in a loop forever. Reproduces on a plain non-sanitizer build, so it is not a fuzzing artifact."
@@ -64,3 +71,6 @@ artifact" objection.
 miniaudio's security policy states that all security issues are handled publicly and
 transparently, and that the fastest route to a fix is a pull request. So there was no
 private report and no embargo. The public issue is the citable reference.
+
+The fix shipped in miniaudio 0.11.26. I requested a CVE through VulDB on 2026-11-19, and
+CVE-2026-150624 was assigned on 2026-12-12.

@@ -8,7 +8,7 @@ const hasScore = score(d.cvss) > 0;
 <a class={`cve sev-${sev}`} href={`/disclosures/${entry.id}`}>
   <span class="rank">{String(n).padStart(2, '0')}</span>
   <span class="body">
-    <span class={d.cve ? 'id' : 'id ghsa'}>{d.cve ?? d.ghsa}</span><span class="tgt">{d.target}</span>
+    <span class={d.cve ? 'id' : 'id ghsa'}>{d.cve ? `${d.cve}${d.more_cves?.length ? ` +${d.more_cves.length}` : ''}` : d.ghsa}</span><span class="tgt">{d.target}</span>
     {!d.cve && d.cve_status && <span class="pill pending inline"><i></i>CVE requested</span>}
     <span class="ttl">{d.title}</span>
     <span class="refs">

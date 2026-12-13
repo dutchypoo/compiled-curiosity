@@ -19,6 +19,7 @@ const disclosures = defineCollection({
     advisory_url: z.string().url(),             // link to the public issue / GHSA
     cve: z.string().optional(),                 // e.g. "CVE-2026-91954"
     cve_url: z.string().url().optional(),       // cve.org record
+    more_cves: z.array(z.string()).default([]), // further CVEs covered by the same write-up
     ghsa: z.string().optional(),                // e.g. "GHSA-ffjr-p229-hpch"
     ghsa_url: z.string().url().optional(),
     cvss_vector: z.string().optional(),         // full vector string

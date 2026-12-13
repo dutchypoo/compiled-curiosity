@@ -17,6 +17,6 @@ const notes = (await getCollection('notes', ({ data }) => !data.draft))
             {e.data.summary && <p class="desc">{e.data.summary}</p>}
             <div class="foot"><span>{monthYear(e.data.date)}</span><span class="go">read →</span></div>
           </a>))}</div>
-      : <div class="empty">No notes yet. Add one with <code>npm run new note "Title"</code>.</div>}
+      : <div class="empty">No notes yet.</div>}
   </section>
 </Base>

@@ -11,6 +11,6 @@ const wr = (await getCollection('writeups', ({ data }) => !data.draft))
       {wr.length > 0 && <span class="more">{wr.length}</span>}</div>
     {wr.length > 0
       ? <div class="grid">{wr.map((e) => <WriteupCard entry={e} />)}</div>
-      : <div class="empty">No writeups yet. Add one with <code>npm run new writeup "Room name"</code>, fill it in, set <code>draft: false</code>, and commit.</div>}
+      : <div class="empty">No writeups yet.</div>}
   </section>
 </Base>

@@ -12,6 +12,7 @@ const { Content } = await render(entry);
 const d = entry.data;
 const iso = (x: Date) => x.toISOString().slice(0, 10);
 const sev = band(d.cvss, d.severity);
+const cveLink = (id: string) => `https://www.cve.org/CVERecord?id=${id}`;
 const sevLabel = sev === 'high' ? 'HIGH' : sev === 'med' ? 'MEDIUM' : 'LOW';
 ---
 <Base title={d.title} description={d.summary}>
@@ -20,7 +21,8 @@ const sevLabel = sev === 'high' ? 'HIGH' : sev === 'med' ? 'MEDIUM' : 'LOW';
     <h1>{d.title}</h1>
 
     <div class="idrow">
-      {d.cve && <a class="idbadge cveid" href={d.cve_url ?? `https://www.cve.org/CVERecord?id=${d.cve}`}>{d.cve}</a>}
+      {d.cve && <a class="idbadge cveid" href={d.cve_url ?? cveLink(d.cve)}>{d.cve}</a>}
+      {d.cve && d.more_cves.map((id: string) => <a class="idbadge cveid" href={cveLink(id)}>{id}</a>)}
       {d.ghsa && <a class="idbadge ghsaid" href={d.ghsa_url ?? d.advisory_url}>{d.ghsa}</a>}
       {!d.cve && d.cve_status && <span class="idbadge pending"><i></i>CVE {d.cve_status}</span>}
       <span class={`idbadge sev-${sev}`}>{sevLabel}{d.cvss ? ` · CVSS ${d.cvss}` : ''}</span>
@@ -41,7 +43,8 @@ const sevLabel = sev === 'high' ? 'HIGH' : sev === 'med' ? 'MEDIUM' : 'LOW';
       {d.fix_commit && <li><span class="k">fix commit</span><span class="v">{d.fix_commit_url ? <a href={d.fix_commit_url}>{d.fix_commit}</a> : d.fix_commit}</span></li>}
       {d.credit && <li><span class="k">credit</span><span class="v">{d.credit}</span></li>}
       <li><span class="k">advisory</span><span class="v"><a href={d.advisory_url}>{d.advisory_url}</a></span></li>
-      {d.cve && <li><span class="k">cve record</span><span class="v"><a href={d.cve_url ?? `https://www.cve.org/CVERecord?id=${d.cve}`}>{d.cve_url ?? `https://www.cve.org/CVERecord?id=${d.cve}`}</a></span></li>}
+      {d.cve && <li><span class="k">cve record</span><span class="v"><a href={d.cve_url ?? cveLink(d.cve)}>{d.cve_url ?? cveLink(d.cve)}</a></span></li>}
+      {d.cve && d.more_cves.map((id: string) => <li><span class="k">cve record</span><span class="v"><a href={cveLink(id)}>{cveLink(id)}</a></span></li>)}
     </ul>
 
     <div class="prose"><Content /></div>

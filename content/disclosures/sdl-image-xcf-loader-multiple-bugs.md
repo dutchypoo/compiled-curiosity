@@ -11,7 +11,15 @@ status: "fixed"
 advisory_url: "https://github.com/libsdl-org/SDL_image/issues/757"
 fix_commit: "48c54f38"
 fix_commit_url: "https://github.com/libsdl-org/SDL_image/commit/48c54f3881fe917c020688ecb60875926fe51527"
-cve_status: "submitted to VulDB, 2026-11-19"
+cve: "CVE-2026-150631"
+cve_url: "https://www.cve.org/CVERecord?id=CVE-2026-150631"
+cna: "VulDB"
+more_cves: ["CVE-2026-150632"]
+cvss: "5.3"
+cvss_version: "4.0"
+cvss_vector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+affected: "SDL_image <= 3.4.4"
+patched_in: "3.4.6"
 summary: "Fuzzing IMG_LoadXCF_IO surfaced four issues in the XCF loader: two NULL-pointer dereferences, an unchecked width/height leading to a gigabyte-scale allocation, and a variant-analysis note. All denial of service."
 tags: ["C", "image-parser", "fuzzing", "DoS", "null-deref"]
 featured: false
@@ -94,5 +102,10 @@ path was identified.
 
 ## Timeline
 
-- **2026-08-11** reported upstream as issue #757 (open at time of writing). Harness,
-  corpus, and crash artifacts offered to the maintainers.
+- **2026-08-11** reported upstream as issue #757. Harness, corpus, and crash artifacts
+  offered to the maintainers.
+- **2026-08-22** fixed upstream in commit `48c54f38` and the issue closed.
+- **2026-09-02** fix released in SDL_image 3.4.6.
+- **2026-11-19** CVEs requested through VulDB.
+- **2026-12-12** CVE-2026-150631 assigned for Bug 1 (NULL dereference in
+  `do_layer_surface`) and CVE-2026-150632 for Bug 3 (unchecked width/height allocation).

@@ -15,7 +15,9 @@ status: "fixed"
 advisory_url: "https://github.com/soerennb/extplorer/releases/tag/v3.1.2"
 ghsa: "GHSA-x294-8g9c-m6fc"
 ghsa_url: "https://github.com/soerennb/extplorer/releases/tag/v3.1.2"
-cve_status: "submitted to VulDB, 2026-11-19"
+cve: "CVE-2026-150622"
+cve_url: "https://www.cve.org/CVERecord?id=CVE-2026-150622"
+cna: "VulDB"
 fix_commit: "731aa2d0"
 fix_commit_url: "https://github.com/soerennb/extplorer/commit/731aa2d066963bf1a3be0f8f675df008c2c63729"
 affected: "3.0.0 to 3.1.1 by source, 3.1.1 tested"
@@ -158,3 +160,6 @@ with a compatibility fix, and the maintainer recommends 3.1.3.
 - 2026-10-20: fix committed (731aa2d) and released in 3.1.2, then 3.1.3.
 - 2026-10-20: the maintainer confirmed the RCE, credited me in the release notes, and
   closed the private advisory GHSA-x294-8g9c-m6fc without publishing it.
+- 2026-11-19: CVE requested through VulDB, because a closed advisory never gets one from
+  GitHub.
+- 2026-12-12: CVE-2026-150622 assigned by VulDB.

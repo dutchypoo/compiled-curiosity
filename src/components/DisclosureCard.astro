@@ -7,7 +7,8 @@ const href = `/disclosures/${entry.id}`;
 const sev = band(d.cvss, d.severity);
 const ref = (d.advisory_url as string).replace(/\/+$/, '').split('/').pop() ?? '';
 const refLabel = /^GHSA/i.test(ref) ? ref : (ref ? `#${ref}` : '');
-const kicker = d.cve ? `// ${d.cve}`
+const extra = d.cve && d.more_cves?.length ? ` +${d.more_cves.length}` : '';
+const kicker = d.cve ? `// ${d.cve}${extra}`
              : d.ghsa ? '// published advisory'
              : d.status === 'fixed' ? '// fixed by maintainer' : '';
 ---
@@ -17,7 +18,7 @@ const kicker = d.cve ? `// ${d.cve}`
   <h3>{d.title}</h3>
   {d.summary && <p class="desc">{d.summary}</p>}
   <div class="meta">
-    {d.cve && <span class="pill cveid">{d.cve}</span>}
+    {d.cve && <span class="pill cveid">{d.cve}{extra}</span>}
     {d.ghsa && !d.cve && <span class="pill ghsaid">{d.ghsa}</span>}
     {!d.cve && d.cve_status && <span class="pill pending"><i></i>CVE {d.cve_status.split(",")[0]}</span>}
     <span class={`pill ${sev}`}>{d.severity}{d.cvss ? ` · ${d.cvss}` : ''}</span>

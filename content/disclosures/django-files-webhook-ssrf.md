@@ -14,7 +14,9 @@ status: "published"
 advisory_url: "https://github.com/django-files/django-files/security/advisories/GHSA-78q4-xvhj-c95c"
 ghsa: "GHSA-78q4-xvhj-c95c"
 ghsa_url: "https://github.com/django-files/django-files/security/advisories/GHSA-78q4-xvhj-c95c"
-cve_status: "submitted to VulDB, 2026-11-19"
+cve: "CVE-2026-150623"
+cve_url: "https://www.cve.org/CVERecord?id=CVE-2026-150623"
+cna: "VulDB"
 affected: "< 0.18.4"
 patched_in: "0.18.4"
 fix_commit: "517c6750"
@@ -223,3 +225,5 @@ dials the address it vetted.
 - 2026-11-18: DNS rebinding follow-up merged in #447, and 0.18.4 released
 - 2026-11-18: GHSA-78q4-xvhj-c95c published by the maintainer, Moderate, CVSS 3.1 5.0,
   crediting me as a reporter alongside the other researcher. GHSA-fw79-v2qg-7gvh closed.
+- 2026-11-19: CVE requested through VulDB
+- 2026-12-12: CVE-2026-150623 assigned by VulDB
