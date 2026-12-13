@@ -1,0 +1,17 @@
+[Unit]
+Description=Delete testing requests older than 90 days (privacy promise)
+
+[Service]
+Type=oneshot
+User=cc-intake
+Group=cc-intake
+ExecStart=/usr/bin/find /var/lib/cc-intake/inbox -maxdepth 1 -type f -name '*.json.asc' -mtime +90 -print -delete
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateNetwork=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/cc-intake
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+SystemCallFilter=@system-service

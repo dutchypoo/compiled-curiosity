@@ -1,0 +1,31 @@
+---
+// Template for the confirmation page. nginx never serves this file directly:
+// the intake service reads it and swaps CC-REF-PLACEHOLDER for the real
+// reference (server-generated, [A-Z2-9-] only). Keep the token exactly once.
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../consts';
+---
+<Base title="Request received" noindex description="Your testing request was received.">
+  <section class="hero">
+    <span class="eyebrow">// request received</span>
+    <h1>Thanks. Your request is in.</h1>
+    <p class="lede">It was encrypted on arrival. Your reference is:</p>
+    <p><span class="refbox">CC-REF-PLACEHOLDER</span></p>
+  </section>
+  <section class="svc">
+    <div class="shead"><h2><span class="caret">&#9656;</span>what happens next</h2></div>
+    <ol class="steps">
+      <li><div><b>I reply within two business days</b><span>From {SITE.email}. Every email from me
+        about this request quotes the reference above. If a message claiming to be from me doesn't,
+        it isn't from me.</span></div></li>
+      <li><div><b>You reply from the address you gave</b><span>That is the first ownership
+        check.</span></div></li>
+      <li><div><b>Verification and paperwork</b><span>I'll send a token for a DNS record or file, and
+        the <a href="/services/authorization">authorization</a> for us both to sign. Nothing is tested
+        before that.</span></div></li>
+    </ol>
+    <p class="callout">Keep this page's reference somewhere safe. To change or withdraw your request,
+      email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and quote it.</p>
+    <p><a href="/services">&larr; back to services</a></p>
+  </section>
+</Base>

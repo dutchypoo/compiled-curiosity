@@ -1,0 +1,14 @@
+[Unit]
+Description=Compiled Curiosity testing-request intake (socket)
+Documentation=file:///opt/cc-intake/README.md
+
+[Socket]
+# Only nginx (www-data) can connect. No TCP port is ever opened.
+ListenStream=/run/cc-intake.sock
+SocketUser=root
+SocketGroup=www-data
+SocketMode=0660
+Accept=no
+
+[Install]
+WantedBy=sockets.target

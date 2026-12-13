@@ -13,6 +13,10 @@ Live site: https://www.compiledcuriosity.net
 - **Markdown content** in `content/` — your posts. Git is the datastore.
 - **Zero JavaScript** ships to the browser. No server, no database, no auth.
 
+- **One small intake service** in `intake/` behind the `/services` request form: Python
+  standard library, sandboxed by systemd, encrypts each request to the owner's PGP key.
+  See [`intake/README.md`](./intake/README.md).
+
 Full security rationale is in [`SECURITY.md`](./SECURITY.md).
 The complete build-and-deploy walkthrough is in [`SETUP.md`](./SETUP.md).
 

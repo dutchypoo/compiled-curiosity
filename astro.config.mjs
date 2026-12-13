@@ -7,7 +7,7 @@ export default defineConfig({
   site: 'https://www.compiledcuriosity.net',
   trailingSlash: 'ignore',
   // Unlisted pages (shared by link only) stay out of the sitemap; they also carry noindex.
-  integrations: [sitemap({ filter: (page) => !page.includes('/backyard-wars') })],
+  integrations: [sitemap({ filter: (page) => !/\/(backyard-wars|services\/received|services\/not-sent)/.test(page) })],
   image: { service: passthroughImageService() }, // this site processes no images; avoids the sharp dependency path
   markdown: {
     shikiConfig: { theme: 'tokyo-night', wrap: true }, // built-in highlighter; adds no client JS

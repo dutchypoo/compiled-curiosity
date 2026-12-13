@@ -1,0 +1,405 @@
+---
+// The offer, the process and the request form. The form posts to
+// /services/request, which nginx hands to the intake service in intake/.
+// Field names and limits here must match intake/cc_intake.py (the server
+// re-checks everything; the limits here only save people a round trip).
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../consts';
+---
+<Base title="Services" description="Free web application, API and open-source security testing for software you own, in exchange for portfolio credit. Black box or gray box, written authorization first.">
+  <section class="hero">
+    <span class="eyebrow">// services</span>
+    <h1>Free security testing<br />for <span class="hl">software you own</span>.</h1>
+    <p class="lede">I test web applications, APIs and self-hosted or open-source software at no
+      cost, black box or gray box. You get a written report, help with the fixes and a retest.
+      In return I list the work in my portfolio, <strong>after it is fixed and only in words you
+      approve</strong>.</p>
+
+    <div class="score">
+      <div class="stat"><span class="n">$0</span><span class="l">cost to you</span></div>
+      <div class="stat p"><span class="n">0</span><span class="l">details published before your fix</span></div>
+      <div class="stat"><span class="n">1</span><span class="l">free retest of your fixes</span></div>
+      <div class="stat"><span class="n">2</span><span class="l">business days to a first reply</span></div>
+    </div>
+    <div class="cta"><p><b>Ready?</b> The request takes about ten minutes and is encrypted the moment it reaches my server.</p><a class="go" href="#request">request a test &rarr;</a></div>
+  </section>
+
+  <section class="svc" id="scope">
+    <div class="shead"><h2><span class="caret">&#9656;</span>what I test</h2></div>
+    <div class="grid">
+      <div class="box">
+        <h3><span class="caret">&#9656;</span>in scope</h3>
+        <ul class="ticks">
+          <li><strong>Web applications.</strong> Authentication, sessions, access control between
+            users and roles, injection, XSS, SSRF, file handling and business logic, following the
+            OWASP Web Security Testing Guide.</li>
+          <li><strong>APIs.</strong> REST and GraphQL: authorization on every object and function,
+            mass assignment, token handling, rate limits.</li>
+          <li><strong>Internet-facing services you run.</strong> Exposed services, misconfiguration
+            and known-vulnerable versions on hosts you own.</li>
+          <li><strong>Open-source projects.</strong> I deploy my own copy and test that, so nobody's
+            real instance is touched. Source review, plus fuzzing for C and C++ parsers.</li>
+        </ul>
+      </div>
+      <div class="box no">
+        <h3><span class="caret">&#9656;</span>not offered</h3>
+        <ul class="ticks no">
+          <li>Denial of service, load or stress testing, or anything meant to degrade availability.</li>
+          <li>Social engineering, phishing or physical testing.</li>
+          <li>Systems you don't own or can't authorize, including platforms you only rent space on
+            (Shopify, Wix, shared hosting) where the provider hasn't agreed.</li>
+          <li>Anything outside the written scope, even if it looks related. If I reach the edge of
+            scope, I stop and ask.</li>
+          <li>Government, military, healthcare or critical-infrastructure systems, and payment-card
+            environments.</li>
+          <li>Compliance attestations. A free assessment is not a PCI DSS, SOC 2 or ISO 27001
+            pentest letter.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="svc" id="deliverables">
+    <div class="shead"><h2><span class="caret">&#9656;</span>what you get</h2></div>
+    <ul class="ticks">
+      <li><strong>A written report</strong> within five business days of the end of testing: an
+        executive summary, then every finding with its CVSS 4.0 score, location, steps to
+        reproduce, proof of concept, impact and a specific fix. It is the same standard as my <a href="/disclosures">public disclosures</a>: root cause, a minimal reproducer, and a
+        clear line between what I verified and what I didn't.</li>
+      <li><strong>Same-day notice of anything critical</strong>, by phone or email, while the test
+        is still running. You don't wait for the report to hear about it.</li>
+      <li><strong>A readout call</strong> to walk through the findings, if you want one.</li>
+      <li><strong>A retest</strong> of your fixes within 90 days of the report, with an updated
+        report showing what is closed.</li>
+      <li><strong>For open source:</strong> a private advisory, a patch where I can write one, and
+        a CVE request through GitHub or a CNA once the fix ships.</li>
+    </ul>
+  </section>
+
+  <section class="svc" id="eligibility">
+    <div class="shead"><h2><span class="caret">&#9656;</span>who it's for</h2></div>
+    <p>Small businesses, startups, nonprofits and independent developers with a web app or API
+      they run themselves, and open-source maintainers who want a focused review of their
+      project. A staging environment is ideal. Production is possible with tighter rules.</p>
+    <p class="callout"><b>The one hard requirement:</b> you own what I'm testing, or you have
+      written authority from whoever does, and the person who signs the authorization can
+      approve testing of every asset in scope. If you're an agency or contractor, the asset
+      owner signs too.</p>
+    <p><strong>Your hosting provider has a say too.</strong> As of late 2026, AWS (for its listed
+      services), Azure, Google Cloud, DigitalOcean, Heroku, Render, Netlify and Vercel's paid plans
+      let customers test their own resources without asking first, and none of them allow denial of
+      service. Akamai/Linode and Oracle Cloud need written permission before any testing, Vercel's
+      Hobby plan doesn't allow it, and on shared hosting or a hosted store or site builder only your
+      own code and configuration can be in scope, if the host permits it at all. I'll check your
+      provider's current policy with you before we sign.</p>
+  </section>
+
+  <section class="svc" id="process">
+    <div class="shead"><h2><span class="caret">&#9656;</span>how it works</h2></div>
+    <ol class="steps">
+      <li><div><b>Request</b><span>You fill in the form below. It is encrypted to my OpenPGP key the
+        moment it arrives, before it touches a disk.</span></div></li>
+      <li><div><b>Review</b><span>I read every request myself and reply within two business days
+        from {SITE.email}, quoting your reference. If it isn't a fit, I'll say why.</span></div></li>
+      <li><div><b>Ownership check</b><span>You prove you control each target: a DNS TXT record or a
+        file at a path I give you, plus email from your organization's domain. For open source, a
+        maintainer confirms through the project's own channels.</span></div></li>
+      <li><div><b>Scoping</b><span>A short call or email thread to agree on targets, the test window,
+        request rates, test accounts, emergency contacts and anything fragile.</span></div></li>
+      <li><div><b>Authorization</b><span>We both sign the <a href="/services/authorization">testing
+        authorization and rules of engagement</a>. Nothing is tested before it is signed.</span></div></li>
+      <li><div><b>Testing</b><span>Inside the agreed window, from an IP address I give you in advance,
+        at or below the agreed request rate. You can pause or stop the test at any time.</span></div></li>
+      <li><div><b>Report and readout</b><span>The written report within five business days, encrypted,
+        and a call to go through it if you want one.</span></div></li>
+      <li><div><b>Retest</b><span>Fix at your own pace. When you're ready, I retest and update the
+        report.</span></div></li>
+      <li><div><b>Credit</b><span>Once the fix is in place, and only with your written approval of the
+        exact wording, the engagement goes into my portfolio.</span></div></li>
+    </ol>
+  </section>
+
+  <section class="svc" id="rules">
+    <div class="shead"><h2><span class="caret">&#9656;</span>rules I work by</h2></div>
+    <ul class="ticks">
+      <li><strong>Written authorization first.</strong> No signature, no testing. No exceptions.</li>
+      <li><strong>Scope is a hard line.</strong> If something outside it turns up, I stop and tell you
+        instead of probing it.</li>
+      <li><strong>No denial of service.</strong> I stay under the agreed request rate, respect your rate
+        limits and back off the moment a system shows strain.</li>
+      <li><strong>Minimal proof, minimal data.</strong> I demonstrate impact with the smallest action
+        that proves it: reading one record I created myself instead of dumping a table,
+        running <code>id</code> instead of opening a shell. I don't download, keep or browse your users'
+        data.</li>
+      <li><strong>No persistence, and I clean up.</strong> No backdoors. Every test account, file or
+        artifact I create is listed in the report and removed.</li>
+      <li><strong>Confidential by default.</strong> Your scope, findings and data stay between us. I
+        don't publish, present or discuss them without your written permission, and never
+        before a fix.</li>
+      <li><strong>Your data has an end date.</strong> Within 30 days of the final retest I destroy test
+        data, credentials and evidence, and confirm it in writing.</li>
+      <li><strong>Honest reporting.</strong> I don't inflate severity, and I say what I couldn't
+        verify.</li>
+    </ul>
+  </section>
+
+  <section class="svc" id="credit">
+    <div class="shead"><h2><span class="caret">&#9656;</span>credit and disclosure</h2></div>
+    <p>Credit is the only thing I ask for. You choose its form when you request a test:</p>
+    <ul class="kv">
+      <li><b>named</b><span>Your organization's name and a one-line summary by bug class, for example
+        "broken access control in an invoicing API."</span></li>
+      <li><b>anonymous</b><span>An industry description such as "a B2B SaaS company," the bug classes
+        and nothing that identifies you.</span></li>
+      <li><b>advisory</b><span>For open source: a public advisory and CVE after the fix ships,
+        crediting me, under your project's disclosure policy.</span></li>
+    </ul>
+    <p class="callout green"><b>Nothing is published until the fix is in place and you have approved
+      the exact wording in writing.</b> You can change your mind any time before it goes up. Proofs of
+      concept stay private unless you agree otherwise, in writing, after the fix. If a finding is never
+      fixed, it is never published.</p>
+  </section>
+
+  <section class="svc" id="credentials">
+    <div class="shead"><h2><span class="caret">&#9656;</span>accounts and secrets</h2></div>
+    <p>For gray-box testing I need a test account for each role, created for me alone. Never a real
+      user's account, and never one tied to real payment details. <strong>Don't put passwords, keys or
+      tokens in the request form.</strong> Once the authorization is signed, send them one of these ways:</p>
+    <ul class="ticks">
+      <li>Email encrypted to my OpenPGP key: <a href={SITE.pgp}>pgp.asc</a>,
+        fingerprint <span class="fpr">{SITE.pgpFingerprint}</span>.</li>
+      <li>A one-time, expiring link from a password manager (Bitwarden Send, 1Password, Proton Pass),
+        with the access password sent over a different channel.</li>
+    </ul>
+    <p>Disable the accounts when we're done. The report lists every one of them as a reminder.</p>
+  </section>
+
+  <section class="svc" id="request">
+    <div class="shead"><h2><span class="caret">&#9656;</span>request a test</h2>
+      <span class="more"><span class="req">*</span> required</span></div>
+    <p class="snote">Fields marked * are required. Nothing here commits you to anything; testing only starts after we both sign.</p>
+
+    <form class="intake" method="post" action="/services/request" accept-charset="utf-8">
+      <fieldset>
+        <legend>you</legend>
+        <div class="fgrid">
+          <div class="f"><label for="f-name">Full name <span class="req">*</span></label>
+            <input id="f-name" name="name" type="text" required maxlength="120" autocomplete="name" /></div>
+          <div class="f"><label for="f-role">Role or title <span class="req">*</span></label>
+            <input id="f-role" name="role" type="text" required maxlength="120" autocomplete="organization-title" placeholder="CTO, founder, maintainer" /></div>
+          <div class="f"><label for="f-org">Organization or project <span class="req">*</span></label>
+            <input id="f-org" name="org" type="text" required maxlength="160" autocomplete="organization" /></div>
+          <div class="f"><label for="f-url">Website or repository <span class="req">*</span></label>
+            <input id="f-url" name="url" type="url" required maxlength="300" autocomplete="url" placeholder="https://example.com" /></div>
+          <div class="f wide"><label for="f-email">Email <span class="req">*</span></label>
+            <input id="f-email" name="email" type="email" required maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" autocomplete="email" aria-describedby="h-email" />
+            <small id="h-email">Use an address at your organization's domain if you can. It's part of the ownership check. I never add you to any list.</small></div>
+          <div class="f wide"><span class="lbl" id="l-rel">Your relationship to the assets <span class="req">*</span></span>
+            <div class="choices row" role="radiogroup" aria-labelledby="l-rel">
+              <label class="choice"><input type="radio" name="relationship" value="owner" required /> Owner or officer</label>
+              <label class="choice"><input type="radio" name="relationship" value="employee" /> Employee, authorized by the owner</label>
+              <label class="choice"><input type="radio" name="relationship" value="maintainer" /> Open-source maintainer</label>
+              <label class="choice"><input type="radio" name="relationship" value="agency" /> Agency or contractor for the owner</label>
+            </div></div>
+          <div class="f wide"><label for="f-signer">Who will sign the authorization? <span class="opt">(if not you)</span></label>
+            <input id="f-signer" name="signer" type="text" maxlength="200" placeholder="Name and title" /></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>what to test</legend>
+        <div class="fgrid">
+          <div class="f wide"><span class="lbl" id="l-assets">Asset types <span class="req">*</span></span>
+            <div class="choices row" role="group" aria-labelledby="l-assets">
+              <label class="choice"><input type="checkbox" name="assets" value="webapp" /> Web application</label>
+              <label class="choice"><input type="checkbox" name="assets" value="api" /> API</label>
+              <label class="choice"><input type="checkbox" name="assets" value="external" /> Internet-facing hosts</label>
+              <label class="choice"><input type="checkbox" name="assets" value="oss" /> Open-source project</label>
+              <label class="choice"><input type="checkbox" name="assets" value="source" /> Source code review</label>
+            </div>
+            <small class="need">Pick at least one.</small></div>
+          <div class="f wide"><label for="f-targets">In scope <span class="req">*</span></label>
+            <textarea id="f-targets" name="targets" class="tall" required maxlength="4000" aria-describedby="h-targets" placeholder={"https://staging.example.com\nhttps://api.example.com/v2\n203.0.113.10\nhttps://github.com/you/project @ v1.4.2"}></textarea>
+            <small id="h-targets">One per line: URLs, domains, IP addresses or ranges, or a repository with the version or commit. Up to 50 lines.</small></div>
+          <div class="f wide"><label for="f-oos">Out of scope <span class="opt">(optional)</span></label>
+            <textarea id="f-oos" name="out_of_scope" maxlength="3000" placeholder={"/admin/billing\nmail.example.com"}></textarea>
+            <small>Hosts, paths or features I must not touch.</small></div>
+          <div class="f"><span class="lbl" id="l-appr">Approach <span class="req">*</span></span>
+            <div class="choices" role="radiogroup" aria-labelledby="l-appr">
+              <label class="choice"><input type="radio" name="approach" value="black" required /><span><b>Black box</b><small>No accounts, no docs. An outsider's view.</small></span></label>
+              <label class="choice"><input type="radio" name="approach" value="gray" /><span><b>Gray box</b><small>Test accounts and some docs. Deeper coverage.</small></span></label>
+              <label class="choice"><input type="radio" name="approach" value="recommend" /><span><b>Recommend one</b><small>I'll suggest what fits.</small></span></label>
+            </div></div>
+          <div class="f"><span class="lbl" id="l-env">Environment <span class="req">*</span></span>
+            <div class="choices" role="radiogroup" aria-labelledby="l-env">
+              <label class="choice"><input type="radio" name="environment" value="staging" required /><span><b>Staging</b><small>Preferred.</small></span></label>
+              <label class="choice"><input type="radio" name="environment" value="production" /><span><b>Production</b><small>Possible, with tighter rules.</small></span></label>
+              <label class="choice"><input type="radio" name="environment" value="development" /><span><b>Development</b></span></label>
+              <label class="choice"><input type="radio" name="environment" value="lab" /><span><b>My lab copy</b><small>I deploy your open-source code myself.</small></span></label>
+            </div></div>
+          <div class="f"><label for="f-hosting">Where it's hosted <span class="req">*</span></label>
+            <select id="f-hosting" name="hosting" required aria-describedby="h-hosting">
+              <option value="" selected disabled>Choose one</option>
+              <option value="own-hardware">Hardware we own</option>
+              <option value="cloud">Our own cloud account (AWS, Azure, GCP, ...)</option>
+              <option value="vps">A VPS or dedicated server we rent</option>
+              <option value="paas">An app platform (Vercel, Netlify, Heroku, Render, ...)</option>
+              <option value="shared">Shared web hosting</option>
+              <option value="saas">A hosted platform (Shopify, Wix, Squarespace, ...)</option>
+              <option value="oss-only">Nothing hosted: test the open-source code</option>
+              <option value="other">Other</option>
+            </select>
+            <small id="h-hosting">The big clouds let customers test their own resources; shared hosts and hosted platforms usually don't. I'll check your provider's policy with you.</small></div>
+          <div class="f"><label for="f-provider">Hosting provider <span class="opt">(optional)</span></label>
+            <input id="f-provider" name="provider" type="text" maxlength="120" placeholder="e.g. AWS us-east-1, Hetzner" /></div>
+          <div class="f"><label for="f-size">Rough size <span class="req">*</span></label>
+            <select id="f-size" name="size" required>
+              <option value="" selected disabled>Choose one</option>
+              <option value="small">Small: under 20 pages or endpoints</option>
+              <option value="medium">Medium: 20 to 100</option>
+              <option value="large">Large: over 100</option>
+              <option value="unsure">Not sure</option>
+            </select></div>
+          <div class="f"><label for="f-docs">API docs you can share <span class="req">*</span></label>
+            <select id="f-docs" name="docs" required>
+              <option value="" selected disabled>Choose one</option>
+              <option value="yes">Yes (OpenAPI, Postman, GraphQL schema)</option>
+              <option value="no">No</option>
+              <option value="na">No API in scope</option>
+            </select></div>
+          <div class="f wide"><label for="f-auth">How users sign in <span class="opt">(optional)</span></label>
+            <input id="f-auth" name="auth" type="text" maxlength="200" placeholder="Password, SSO / OAuth, MFA, API keys" /></div>
+          <div class="f wide"><label for="f-roles">User roles <span class="opt">(gray box)</span></label>
+            <textarea id="f-roles" name="roles" maxlength="1000" placeholder={"user, team admin, org owner"}></textarea>
+            <small>The kinds of test accounts you could create for me. <strong>No passwords here.</strong></small></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>constraints</legend>
+        <div class="fgrid">
+          <div class="f"><label for="f-rate">Maximum request rate <span class="req">*</span></label>
+            <select id="f-rate" name="max_rate" required>
+              <option value="" selected disabled>Choose one</option>
+              <option value="1">1 per second (fragile systems)</option>
+              <option value="5">5 per second (my default)</option>
+              <option value="10">10 per second</option>
+              <option value="discuss">Let's decide when scoping</option>
+            </select></div>
+          <div class="f"><label for="f-data">Real users' personal, payment or health data? <span class="req">*</span></label>
+            <select id="f-data" name="real_data" required>
+              <option value="" selected disabled>Choose one</option>
+              <option value="no">No, test data only</option>
+              <option value="yes">Yes</option>
+              <option value="unsure">Not sure</option>
+            </select></div>
+          <div class="f wide"><label for="f-window">Preferred testing window <span class="opt">(optional)</span></label>
+            <input id="f-window" name="window" type="text" maxlength="300" placeholder="Dates, hours and time zone, plus any deadline" /></div>
+          <div class="f wide"><label for="f-prot">Protections in place <span class="opt">(optional)</span></label>
+            <textarea id="f-prot" name="protections" maxlength="1000" placeholder={"Cloudflare WAF, rate limiting on /login, IP allowlist on /admin"}></textarea>
+            <small>WAF, CDN, rate limiting, bot protection, IP allowlists. I'll give you my testing IP to allowlist if needed.</small></div>
+          <div class="f wide"><label for="f-third">Third-party services involved <span class="opt">(optional)</span></label>
+            <textarea id="f-third" name="third_parties" maxlength="1000" placeholder={"Stripe, Auth0, SendGrid, S3"}></textarea>
+            <small>Services you use but don't own. I won't test them; listing them helps me avoid them.</small></div>
+          <div class="f wide"><label for="f-fragile">Anything fragile or off-limits in behavior <span class="opt">(optional)</span></label>
+            <textarea id="f-fragile" name="fragile" maxlength="1500" placeholder={"Don't trigger emails to real customers; the export job is slow"}></textarea></div>
+          <div class="f wide"><label for="f-prior">Previous security testing <span class="opt">(optional)</span></label>
+            <input id="f-prior" name="prior" type="text" maxlength="300" placeholder="Earlier pentests, a bug bounty, a disclosure policy or security.txt" /></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>goals and credit</legend>
+        <div class="fgrid">
+          <div class="f wide"><label for="f-goals">What worries you most? <span class="opt">(optional)</span></label>
+            <textarea id="f-goals" name="goals" maxlength="2500" placeholder={"Can one customer see another customer's invoices? Is our file upload safe?"}></textarea></div>
+          <div class="f wide"><span class="lbl" id="l-credit">How may I credit the work, once it's fixed? <span class="req">*</span></span>
+            <div class="choices" role="radiogroup" aria-labelledby="l-credit">
+              <label class="choice"><input type="radio" name="credit" value="named" required /><span><b>Named</b><small>Your organization's name and the bug classes found.</small></span></label>
+              <label class="choice"><input type="radio" name="credit" value="anonymous" /><span><b>Anonymous</b><small>An industry description only. Nothing that identifies you.</small></span></label>
+              <label class="choice"><input type="radio" name="credit" value="advisory" /><span><b>Advisory</b><small>Open source: a public advisory and CVE after the fix ships.</small></span></label>
+            </div>
+            <small>Whichever you pick, you approve the exact wording before anything is published.</small></div>
+          <div class="f wide"><label for="f-ref">How did you hear about this? <span class="opt">(optional)</span></label>
+            <input id="f-ref" name="referral" type="text" maxlength="200" /></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="acks">
+        <legend>confirm</legend>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="ack_authority" value="yes" required /><span>I own the assets listed above, or I have written authority from their owner, and the signer I named can authorize testing of all of them. <span class="req">*</span></span></label>
+          <label class="choice"><input type="checkbox" name="ack_verify" value="yes" required /><span>I understand testing starts only after ownership is verified and a <a href="/services/authorization">written authorization</a> is signed by both of us. <span class="req">*</span></span></label>
+          <label class="choice"><input type="checkbox" name="ack_hosting" value="yes" required /><span>I'm responsible for confirming that my hosting provider and any other third party allow testing of these assets. <span class="req">*</span></span></label>
+          <label class="choice"><input type="checkbox" name="ack_secrets" value="yes" required /><span>I have not put passwords, keys, tokens or other secrets in this form. <span class="req">*</span></span></label>
+          <label class="choice"><input type="checkbox" name="ack_credit" value="yes" required /><span>I agree to the credit terms above: credit in the form I chose, published only after the fix and only with my written approval of the wording. <span class="req">*</span></span></label>
+          <label class="choice"><input type="checkbox" name="ack_free" value="yes" required /><span>I understand this is a free, best-effort assessment by one researcher, with no warranty that it finds every issue, and not a compliance attestation. <span class="req">*</span></span></label>
+        </div>
+      </fieldset>
+
+      <div class="hp" aria-hidden="true">
+        <label for="f-hp">Leave this field empty</label>
+        <input id="f-hp" name="hp_check" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="send">
+        <button type="submit">Send encrypted request</button>
+        <span class="need-asset">Pick at least one asset type under "what to test".</span>
+        <span class="hint">Sent over HTTPS and encrypted to my OpenPGP key on arrival. Prefer email?
+          Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, encrypted
+          to <a href={SITE.pgp}>my key</a> if you like.</span>
+      </div>
+    </form>
+  </section>
+
+  <section class="svc" id="privacy">
+    <div class="shead"><h2><span class="caret">&#9656;</span>what happens to your request</h2></div>
+    <ul class="kv">
+      <li><b>collected</b><span>What you type in the form, plus the IP address and country your request
+        came from, kept to deal with abuse.</span></li>
+      <li><b>in transit</b><span>HTTPS to Cloudflare, which carries traffic for this site, then through an
+        encrypted tunnel to my own server. No form service, analytics or tracking is involved.</span></li>
+      <li><b>at rest</b><span>Encrypted to my OpenPGP key the moment it arrives, before it is written
+        anywhere. The service that receives it has no key to read it back.</span></li>
+      <li><b>who reads it</b><span>Only me. It is never sold, shared or added to a mailing list.</span></li>
+      <li><b>how long</b><span>Deleted automatically after 90 days unless we start an engagement. Then the
+        signed agreement's data terms apply.</span></li>
+      <li><b>sooner</b><span>Email me with your reference and I'll delete it.</span></li>
+      <li><b>tracking</b><span>None. No cookies, no scripts, no analytics, so there is nothing for a
+        Do Not Track signal to switch off.</span></li>
+      <li><b>changes</b><span>Any change to these terms is posted here with a new date. Effective
+        24 November 2026.</span></li>
+    </ul>
+  </section>
+
+  <section class="svc" id="faq">
+    <div class="shead"><h2><span class="caret">&#9656;</span>questions</h2></div>
+    <details class="faq"><summary>Why is it free?</summary><div>
+      <p>I'm building a portfolio of real engagements to sit next to my public CVE work. You get a
+        real assessment; I get the experience and a reference I can point to. That's the whole
+        trade.</p></div></details>
+    <details class="faq"><summary>Is it a real penetration test?</summary><div>
+      <p>It is a scoped, manual assessment by one person, thorough within the scope and time we
+        agree on. No test finds everything, and this isn't a substitute for an audit you need for
+        compliance.</p></div></details>
+    <details class="faq"><summary>Could testing break something?</summary><div>
+      <p>Any test carries some risk, which is why I work at low request rates, avoid destructive
+        actions, prefer staging, ask about anything fragile first and stop the moment you ask.
+        Please have a current backup of anything in scope before we start.</p></div></details>
+    <details class="faq"><summary>What do you need from me?</summary><div>
+      <p>Someone who can sign for the assets, a testing window, an emergency contact who can reach
+        whoever runs the system, and for gray box, a test account for each role.</p></div></details>
+    <details class="faq"><summary>What if you find something serious?</summary><div>
+      <p>You hear about it the same day, with enough detail to start fixing it, and I stop working
+        that path until we've talked. If I see signs that someone else has already broken in, I
+        stop and tell you right away.</p></div></details>
+    <details class="faq"><summary>Where are you based?</summary><div>
+      <p>The Austin, Texas area. I work remotely and test from a fixed IP address you'll know in
+        advance.</p></div></details>
+    <details class="faq"><summary>Why should I trust you?</summary><div>
+      <p>Everything I've found so far is public and checkable: CVEs and GitHub Security Advisories
+        on the <a href="/disclosures">disclosures</a> page, each credited by name, several fixed with
+        patches I wrote. Read how I work on the <a href="/about">about</a> page, and the agreement
+        we'd sign <a href="/services/authorization">here</a>.</p></div></details>
+  </section>
+</Base>

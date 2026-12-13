@@ -30,6 +30,12 @@ const wr = (await getCollection('writeups', ({ data }) => !data.draft))
       <div class="stat"><span class="n">{t.total}</span><span class="l">public disclosures</span></div>
       <div class="stat"><span class="n">{t.projects}</span><span class="l">projects reported to</span></div>
     </div>
+
+    <div class="cta">
+      <p><b>Free security testing.</b> I'm taking on a few web app, API and open-source engagements
+        at no cost, in exchange for portfolio credit after the fix.</p>
+      <a class="go" href="/services">how it works &rarr;</a>
+    </div>
   </section>
 
   {credited.length > 0 && (
@@ -61,7 +67,7 @@ const wr = (await getCollection('writeups', ({ data }) => !data.draft))
     </div>
     {wr.length > 0
       ? <div class="grid">{wr.slice(0, 4).map((e) => <WriteupCard entry={e} />)}</div>
-      : <div class="empty">No writeups yet. Add one with <code>npm run new writeup "Room name"</code>, then set <code>draft: false</code>.</div>}
+      : <div class="empty">No writeups yet.</div>}
   </section>
 
   <section id="about" class="about">
@@ -74,6 +80,8 @@ const wr = (await getCollection('writeups', ({ data }) => !data.draft))
     <div class="contacts">
       <a href={SITE.github}>github.com/dutchypoo &#8599;</a>
       <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a href="/services">free security testing</a>
+      <a href={SITE.pgp}>pgp key</a>
       <a href="/.well-known/security.txt">security.txt</a>
       <a href="/rss.xml">rss</a>
     </div>

@@ -1,0 +1,29 @@
+[Unit]
+Description=Email the owner that a testing request arrived (ciphertext only)
+ConditionPathExists=/etc/cc-intake/notify.env
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=cc-intake
+Group=cc-intake
+EnvironmentFile=/etc/cc-intake/notify.env
+ExecStart=/usr/bin/python3 -I -B /opt/cc-intake/cc_intake_notify.py
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ProtectSystem=strict
+ReadWritePaths=/var/lib/cc-intake
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged

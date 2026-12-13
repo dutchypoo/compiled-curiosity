@@ -1,0 +1,226 @@
+---
+// The written authorization every engagement is signed under. Public on
+// purpose: clients should read the terms before they request a test.
+// Bump VERSION and EFFECTIVE when the text changes; signed copies cite them.
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../consts';
+const VERSION = '1.0';
+const EFFECTIVE = '24 November 2026';
+---
+<Base title="Testing authorization and rules of engagement" description="The written authorization and rules of engagement that every Compiled Curiosity security test is signed under.">
+  <section class="article">
+    <a class="back" href="/services">&larr; services</a>
+    <h1>Security testing authorization and rules of engagement</h1>
+    <ul class="facts">
+      <li><span class="k">template</span><span class="v">version {VERSION}, effective {EFFECTIVE}</span></li>
+      <li><span class="k">how it's used</span><span class="v">Schedule A is filled in after the ownership check, then we both sign. E-signatures are fine.</span></li>
+      <li><span class="k">questions</span><span class="v"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></span></li>
+    </ul>
+
+    <div class="doc prose">
+      <h2>1. Parties</h2>
+      <p>This agreement is between the organization or person named as <strong>Client</strong> in the
+        signature block, and <strong>{SITE.author}</strong>, an independent security researcher
+        trading as Compiled Curiosity, whose legal name appears in the signature block
+        (<strong>Researcher</strong>).</p>
+
+      <h2>2. Authorization</h2>
+      <p>Client authorizes Researcher to access and test the assets listed in Schedule A, using the
+        methods and within the limits this agreement sets, during the testing window in Schedule A
+        and any retest window under section 13. This is the written authorization and effective
+        consent of the owner, or of a person legally authorized to act for the owner, for that
+        access, including for the purposes of the U.S. Computer Fraud and Abuse Act (18 U.S.C.
+        &sect;&nbsp;1030) and Chapter 33 of the Texas Penal Code. Access outside those limits is not
+        authorized. Researcher performs the testing personally and uses no subcontractors.</p>
+
+      <h2>3. Client's representations</h2>
+      <p>Client represents that:</p>
+      <ol>
+        <li>it owns or controls every asset in Schedule A, or holds written authority from the owner
+          to approve this testing, and has told Researcher about any asset it does not own;</li>
+        <li>the person signing for Client has the authority to bind Client and to authorize testing of
+          every asset in Schedule A;</li>
+        <li>where an asset is hosted, operated or protected by a third party (a cloud provider, host,
+          CDN, managed service provider or platform), Client has confirmed that this testing is
+          permitted by that party's terms, or has obtained its written consent;</li>
+        <li>the information it gave about the assets is accurate, and it will tell Researcher
+          immediately if any of it changes.</li>
+      </ol>
+      <p>Client will defend and indemnify Researcher against third-party claims that arise because any
+        of these representations was untrue.</p>
+
+      <h2>3A. Safe harbor</h2>
+      <p>For activity that follows this agreement, Client agrees that Researcher's testing is
+        authorized under applicable anti-hacking and anti-circumvention laws (including the DMCA's
+        anti-circumvention provisions) and is exempt from any restriction in Client's own terms of
+        service or acceptable use policy that would otherwise prohibit it. Client will not bring or
+        support legal action against Researcher for good-faith, accidental departures from these
+        rules that Researcher reports promptly, and if a third party takes action against Researcher
+        over authorized testing, Client will confirm in writing that the testing was authorized.
+        This safe harbor covers only what Client controls; it does not bind third parties such as
+        hosting providers, which is why section 3.3 matters.</p>
+
+      <h2>4. Scope</h2>
+      <p>Only the assets listed in Schedule A are in scope. Anything not listed, including related
+        subdomains, hosts, accounts and third-party services, is out of scope even if it is reachable
+        from an in-scope asset. If Researcher reaches the edge of scope, Researcher stops and asks.
+        Scope changes only by a written amendment, which may be an email between the contacts in
+        Schedule A.</p>
+
+      <h2>5. Permitted activities</h2>
+      <ol>
+        <li>Manual and tool-assisted testing of in-scope assets for security weaknesses, black box or
+          gray box as Schedule A says, from the source addresses in Schedule A.</li>
+        <li>Authenticated testing with the test accounts Client provides.</li>
+        <li>Exploitation only to the extent needed to show that an issue is real and what it allows,
+          using the least intrusive proof available.</li>
+      </ol>
+
+      <h2>6. Prohibited activities</h2>
+      <ol>
+        <li>Denial of service, load or stress testing, and volume-based attacks of any kind, including
+          login or API flooding, or exceeding the request rate in Schedule A.</li>
+        <li>Social engineering, phishing, physical intrusion, and contacting Client's staff, customers
+          or users other than the contacts in Schedule A.</li>
+        <li>Deleting or changing data that Researcher did not create, or any action meant to be
+          destructive.</li>
+        <li>Installing persistence or backdoors, moving laterally or pivoting into systems not listed in
+          Schedule A, and taking over or claiming any domain, subdomain or account.</li>
+        <li>Testing third-party services, even ones in-scope assets depend on.</li>
+        <li>Accessing, copying or keeping real user data beyond the minimum needed to show an issue. If
+          real personal, payment or health data is exposed, Researcher records only what proves the
+          issue (for example a count or a redacted sample) and reports it.</li>
+      </ol>
+
+      <h2>7. Request rate and care</h2>
+      <p>Researcher stays at or below the request rate in Schedule A, honors rate-limit responses and
+        Retry-After headers, and backs off at the first sign of errors, slowdowns or strain.</p>
+
+      <h2>8. Communication and stopping</h2>
+      <ol>
+        <li>Client may pause or stop testing at any time by email or phone to Researcher. During the
+          testing window Researcher acts on that notice within 15 minutes and confirms.</li>
+        <li>Researcher stops testing and tells Client right away if: a system shows degradation;
+          there are signs of a prior compromise or an active attacker; sensitive data is exposed
+          unexpectedly; an out-of-scope system is reached; or content that appears to be illegal is
+          encountered. Researcher does not copy or keep such content, and may be required by law to
+          report it.</li>
+        <li>Testing resumes only after Client agrees.</li>
+      </ol>
+
+      <h2>9. Critical findings</h2>
+      <p>Researcher reports any critical or high-severity finding to Client's primary contact within
+        24 hours of confirming it, the same day where possible, through the channel in Schedule A,
+        without waiting for the report.</p>
+
+      <h2>10. Credentials and data</h2>
+      <ol>
+        <li>Credentials pass only through an encrypted channel (OpenPGP email or a one-time password
+          manager link) and are used only for this engagement.</li>
+        <li>Researcher keeps all engagement data (notes, evidence, credentials, reports) encrypted at
+          rest, and does not share it with anyone.</li>
+        <li>Within 30 days of the retest, or of the report if there is no retest within 90 days,
+          Researcher destroys test data, credentials and evidence and confirms this to Client in
+          writing. Researcher may keep the final report, encrypted, unless Client asks for its
+          deletion.</li>
+        <li>If Researcher's systems holding engagement data are compromised, Researcher tells Client
+          immediately on finding out, and in any case within 24 hours.</li>
+      </ol>
+
+      <h2>11. Confidentiality</h2>
+      <p>Researcher keeps confidential all non-public information about Client, the assets and the
+        findings, and uses it only for this engagement. This does not cover information that is
+        already public through no fault of Researcher, or that the law requires disclosing (with notice
+        to Client where allowed). This obligation survives the end of this agreement.</p>
+
+      <h2>12. Report</h2>
+      <p>Researcher delivers a written report, encrypted, within five business days of the end of
+        testing: an executive summary and, for each finding, its severity (CVSS 4.0), location, steps to
+        reproduce, evidence, impact and a recommended fix. The report belongs to Client, who may share
+        it as it sees fit. Researcher keeps all rights in its own methods, tools and know-how.</p>
+
+      <h2>13. Retest</h2>
+      <p>At Client's request within 90 days of the report, Researcher retests the reported findings
+        under the same terms and updates the report.</p>
+
+      <h2>14. Credit and publication</h2>
+      <ol>
+        <li>In exchange for the testing, Client agrees to credit Researcher in the form chosen in
+          Schedule A: <strong>named</strong> (Client's name and the bug classes found), <strong>anonymous</strong> (an industry description and the bug classes, nothing
+          identifying), or <strong>advisory</strong> (for open source, a public advisory and CVE
+          crediting Researcher).</li>
+        <li>Nothing about the engagement is published until the relevant issues are fixed and Client
+          has approved the exact text in writing. Client may withdraw that approval at any time before
+          publication.</li>
+        <li>Proofs of concept and technical details stay private unless Client agrees otherwise, in
+          writing, after the fix. An issue that is never fixed is never published.</li>
+        <li>Client's name or logo appears in a list of clients only with separate written consent.</li>
+        <li>For open-source projects, advisories and CVE requests follow the project's security policy
+          and are timed with its maintainers.</li>
+        <li>If testing reveals a vulnerability in third-party or open-source software that Client uses
+          (rather than in Client's own code), Researcher may report it to that software's maintainer
+          once Client agrees, without naming Client or its systems.</li>
+      </ol>
+
+      <h2>15. Client's part</h2>
+      <ol>
+        <li>Take a current backup of anything in scope before testing begins.</li>
+        <li>Tell anyone who needs to know (hosting provider, operations or security monitoring staff,
+          managed service providers) about the testing window and source addresses, unless Schedule A
+          says otherwise.</li>
+        <li>Provide the agreed test accounts, and disable them after the engagement.</li>
+        <li>Keep the emergency contact reachable during the testing window.</li>
+      </ol>
+
+      <h2>16. No fee, no warranty</h2>
+      <p>The testing is free. It is provided "as is," on a best-effort basis, within a limited scope and
+        time. Researcher does not warrant that it will find every vulnerability, and the report is not a
+        certification or a compliance attestation. Security testing carries some risk of disruption even
+        with the precautions in this agreement.</p>
+
+      <h2>17. Limitation of liability</h2>
+      <p>To the fullest extent the law allows, Researcher is not liable for indirect, incidental, special
+        or consequential damages, or for lost data, profits or availability, arising from the testing,
+        and Researcher's total liability under this agreement will not exceed one hundred U.S. dollars
+        (US$100). These limits do not apply to Researcher's gross negligence, willful misconduct or
+        breach of section 11.</p>
+
+      <h2>18. Term and ending</h2>
+      <p>This agreement starts when both parties have signed. Either party may end it at any time by
+        written notice. Authorization to test ends at the end of the testing window (or retest window),
+        or on notice, whichever comes first. Sections 3, 3A, 10, 11, 14, 16, 17 and 19 survive.</p>
+
+      <h2>19. General</h2>
+      <p>Researcher is an independent contractor, not Client's employee or agent. This agreement is
+        governed by the laws of the State of Texas, and the state and federal courts in Williamson
+        County, Texas have jurisdiction. It is the whole agreement on this subject and can be changed
+        only in writing. It may be signed electronically and in counterparts.</p>
+
+      <h2>Schedule A: scope and rules</h2>
+      <ul class="kv">
+        <li><b>in-scope assets</b><span>Exact URLs, hostnames, IP addresses or ranges, repositories with commit or version. <span class="blank"></span></span></li>
+        <li><b>environment</b><span>staging / production / development / Researcher's lab copy <span class="blank"></span></span></li>
+        <li><b>out of scope</b><span><span class="blank"></span></span></li>
+        <li><b>approach</b><span>black box / gray box <span class="blank"></span></span></li>
+        <li><b>test accounts</b><span>Roles only. Credentials are sent separately (section 10). <span class="blank"></span></span></li>
+        <li><b>testing window</b><span>Start, end, permitted hours, time zone <span class="blank"></span></span></li>
+        <li><b>source addresses</b><span>Researcher's IP addresses <span class="blank"></span></span></li>
+        <li><b>max request rate</b><span>Requests per second <span class="blank"></span></span></li>
+        <li><b>client contacts</b><span>Primary, and an emergency contact with two ways to reach them during the window <span class="blank"></span></span></li>
+        <li><b>researcher contact</b><span>{SITE.email}; phone given on signing; OpenPGP <span class="fpr">{SITE.pgpFingerprint}</span></span></li>
+        <li><b>ownership check</b><span>Method (DNS TXT, file, domain email, maintainer confirmation) and date completed <span class="blank"></span></span></li>
+        <li><b>third-party notices</b><span>Providers informed, and any written consents attached <span class="blank"></span></span></li>
+        <li><b>credit</b><span>named / anonymous / advisory <span class="blank"></span></span></li>
+      </ul>
+
+      <h2>Signatures</h2>
+      <div class="sig">
+        <div><b>Client</b>Organization ____________________<br />Name ____________________<br />Title ____________________<br />Signature ____________________<br />Date ____________________</div>
+        <div><b>Researcher</b>Legal name ____________________<br />Trading as Compiled Curiosity ({SITE.author})<br />Signature ____________________<br />Date ____________________</div>
+      </div>
+      <div class="sig">
+        <div><b>Asset owner</b> (if not the Client)<br />Organization ____________________<br />Name and title ____________________<br />Signature ____________________<br />Date ____________________</div>
+      </div>
+    </div>
+  </section>
+</Base>

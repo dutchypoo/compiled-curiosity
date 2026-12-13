@@ -5,11 +5,16 @@ This site is built security-first. The short version: **there is no server to at
 ## Threat model
 
 - **Single trusted author.** All content is written by the site owner and committed to
-  git. There is no login, no comment box, no contact form, no user-submitted input of any
-  kind.
-- **No server-side runtime.** The site is compiled to static HTML/CSS ahead of time and
-  served as flat files. There is no database, no API, no auth, no session state — so there
-  is no SQL injection, no auth bypass, no server RCE surface.
+  git. There is no login, no comment box and no CMS.
+- **One input path: the `/services` request form.** It posts to a small, separately
+  sandboxed service (`intake/`) that encrypts each request to the owner's OpenPGP key on
+  receipt and never reflects submitted text into a page. Its threat model and controls are
+  in [`intake/README.md`](./intake/README.md). Every page is still static HTML with no
+  JavaScript.
+- **No server-side runtime for pages.** The site is compiled to static HTML/CSS ahead of
+  time and served as flat files. There is no database, no API, no auth, no session state.
+  The only code that runs per request is the intake service above, which has no network
+  access, no database and no key to read what it stores.
 - **Git is the datastore.** "Publishing" is a git commit. History is versioned and
   revertible. There is nothing to breach at runtime.
 

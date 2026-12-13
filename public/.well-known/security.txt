@@ -2,6 +2,7 @@
 # For production you should PGP-sign this file (see RFC 9116).
 Contact: mailto:augustwas@compiledcuriosity.net
 Contact: https://github.com/dutchypoo
+Encryption: https://www.compiledcuriosity.net/pgp.asc
 Expires: 2027-08-11T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://www.compiledcuriosity.net/.well-known/security.txt

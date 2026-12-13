@@ -1,0 +1,10 @@
+[Unit]
+Description=Watch the intake inbox for new requests
+ConditionPathExists=/etc/cc-intake/notify.env
+
+[Path]
+PathChanged=/var/lib/cc-intake/inbox
+Unit=cc-intake-notify.service
+
+[Install]
+WantedBy=paths.target

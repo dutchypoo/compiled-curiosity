@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../consts';
+---
+<Base title="Request not sent" noindex description="Your testing request was not sent.">
+  <section class="hero">
+    <span class="eyebrow">// not sent</span>
+    <h1>Your request wasn't sent.</h1>
+    <p class="lede">Nothing was stored. Use your browser's back button: your answers should still be in
+      the form.</p>
+  </section>
+  <section class="svc">
+    <div class="shead"><h2><span class="caret">&#9656;</span>the usual causes</h2></div>
+    <ul class="ticks">
+      <li>A field is over its length limit, or "In scope" has more than 50 lines.</li>
+      <li>Several requests came from your connection in a short time. Wait an hour and try again.</li>
+      <li>The form was sent from somewhere other than this site's own page, or by a browser extension
+        that changed it.</li>
+      <li>The intake service is briefly unavailable.</li>
+    </ul>
+    <p class="callout">If it keeps happening, email the same details
+      to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, encrypted to <a href={SITE.pgp}>my OpenPGP
+      key</a> if you like (fingerprint <span class="fpr">{SITE.pgpFingerprint}</span>).</p>
+    <p><a href="/services#request">&larr; back to the form</a></p>
+  </section>
+</Base>
